@@ -3,6 +3,20 @@
   "entries": [
     {
       "date": "2026-12-02",
+      "repo": "pl-biogas-flex",
+      "was": "Twice the engine capacity and 12 h of gas storage add about 360 thousand PLN a year on a forecast alone, and the extra margins were said not to depend on costs.",
+      "now": "The extra margin depends on the cost of an engine start: +360 thousand PLN a year at 50 PLN per start, +207 thousand at 200 and +47 thousand at 500 (Poland, realizable strategy); years are compared on equal January-September windows.",
+      "why": "The headline design starts engines many times a day, so the start cost left out of the margin is of the same order as the gain; full years were compared with a partial 2026."
+    },
+    {
+      "date": "2026-12-02",
+      "repo": "pl-bess-saturation",
+      "was": "A 2-hour battery earns 308 k PLN/MW alone and 203 k at 2 GW of fleet, described as day-ahead prices.",
+      "now": "The figures are on RCE, PSE's market price, not the SDAC clearing price; on SDAC they are 328 and 221 k. A robustness table adds base years 2024 and 2026, out-of-fold curves (208 k at 2 GW) and a week-block interval for the impact scale (0.79-0.91); yesterday's optimal schedule earns 82 % of perfect foresight.",
+      "why": "The price series was misnamed and the headline came from one base year and in-sample curves with no stated uncertainty."
+    },
+    {
+      "date": "2026-12-02",
       "repo": "pl-cppa-shaping-risk",
       "was": "The volume and cross terms of seller revenue were described as small, the resampled P90 was read as a risk band, and the negative-price clause uplifts were reported as computed.",
       "now": "For pure wind the volume term varies about four times as much as the shape term (std 19.1 against 4.5 PLN/MWh); with output set to the contract volume each year, revenue spread falls from 17.3 to 4.5. P90 is labelled as a spread of resampled 2025 weeks: resampled Jan-Sep 2025 put Jan-Sep 2026 pure PV below all 500 paths. Clause uplifts are lower bounds; adding back PSE-ordered PV redispatch raises the zero-floor uplift from +56.9 to +64.3. Shaping costs (153.5 PV, 27.0 wind) are unchanged.",
