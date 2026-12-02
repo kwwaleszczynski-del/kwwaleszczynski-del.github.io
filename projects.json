@@ -249,7 +249,7 @@
       "title": "Corporate PPA structuring and shaping risk on Polish power prices",
       "group": "storage",
       "summary": "Pay-as-produced vs baseload and two-shift corporate PPAs settled on PSE RCE prices: a four-term decomposition into price level, shape, volume and residual exposure, negative-price clauses, and PV : wind mixes with no battery or a 2 h / 4 h battery across 500 bootstrap years of 2025 weeks.",
-      "highlight": "In 2025 a baseload PPA cost a pure PV seller 153.5 PLN/MWh of shaping cost against 27.0 for pure wind, with no interior optimum: cost and P90 are best at 100 % wind, while 24/7 hourly matching peaks at a mix (76.6 % at 80 % wind, 84.2 % with a 4 h battery).",
+      "highlight": "In 2025 a baseload PPA cost a pure PV seller 153.5 PLN/MWh of shaping cost against 27.0 for pure wind, with no interior optimum: cost and P90 are best at 100 % wind (P90 is a within-2025 spread; for wind it is mostly volume, and Jan-Sep 2026 PV fell below all resampled paths), while 24/7 hourly matching peaks at a mix (76.6 % at 80 % wind, 84.2 % with a 4 h battery).",
       "image": "docs/img/shaping_cost_mix.png",
       "demo": "https://kwwaleszczynski-del.github.io/pl-cppa-shaping-risk/",
       "tags": [
