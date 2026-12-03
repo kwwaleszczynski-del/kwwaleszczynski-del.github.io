@@ -479,7 +479,7 @@
       "title": "Untapped biogas potential in Poland",
       "group": "biogas",
       "summary": "Manure and cereal straw from the 2020 Agricultural Census turned into methane per gmina and 15 km catchment, minus what the registered plants (KOWR) already digest, set against free DSO connection capacity and gas pipelines, with a Monte Carlo on the coefficients and a check of how well the score ranks existing plants.",
-      "highlight": "About 2.2 billion m³ of methane a year sits in farm residues and existing plants digest about 1.4 % of the manure; of 816 MWe within reach of published grid nodes only 473 MWe fits their free capacity.",
+      "highlight": "About 2.2 billion m³ of methane a year sits in farm residues (1.1 from excreta, 0.6 from bedding straw in solid manure, 0.5 from field straw) and existing plants digest about 1.4 % of the manure with its bedding; of 816 MWe within reach of published grid nodes only 473 MWe fits their free capacity.",
       "image": "docs/img/map_residual.png",
       "fit": "pad",
       "demo": "https://kwwaleszczynski-del.github.io/pl-biogas-siting/",
@@ -522,7 +522,7 @@
       "title": "Did the upgrade work? Causal O&M verification",
       "group": "ops",
       "summary": "Five causal estimators (test-control bins, gradient boosting with conformal intervals, synthetic control, BSTS, difference-in-differences) validated by injecting known uplifts into real Kelmarsh wind and PVDAQ PV data, with a test-plan calculator, wake spillover and real logged events.",
-      "highlight": "A +3 % uplift needs about 9 weeks to prove with five control turbines, +1 % stays unproven after a year; on real events before/after reports -3.2 % to +3.0 % where the turbines came back within ±1 %.",
+      "highlight": "A +3 % uplift needs about 9 weeks to prove with five control turbines (6 to more than 52 weeks when whole turbines are resampled), +1 % stays unproven after a year; on real events before/after reports -3.2 % to +3.0 % where the better methods' point estimates stay within about ±1-2 %.",
       "image": "docs/img/method_comparison.png",
       "demo": "https://kwwaleszczynski-del.github.io/res-uplift-verification/",
       "tags": [
@@ -593,7 +593,7 @@
       "title": "Build Poland's power mix with sliders",
       "group": "system",
       "summary": "An hourly merit-order toy that runs entirely in the browser: set PV, onshore and offshore wind, storage, nuclear, gas, coal and interconnectors, pick a weather year 2010-2025, and see curtailment, energy not served, CO2 and an approximate price; every scenario is a shareable link.",
-      "highlight": "Coal out by 2030 without new firm capacity leaves 6-10 TWh unserved in every weather year; the 2040 plan makes curtailment the main issue (17-24 % of wind and PV).",
+      "highlight": "Coal out by 2030 with only the planned new gas leaves 3-5 TWh unserved in every weather year (1-3 TWh with full import capacity); the 2040 plan makes curtailment the main issue (17-24 % of wind and PV).",
       "image": "docs/card.png",
       "demo": "https://kwwaleszczynski-del.github.io/poland-mix-sandbox/",
       "tags": [
@@ -607,7 +607,7 @@
       "title": "Capacity credit of wind and PV in Poland",
       "group": "system",
       "summary": "Multi-state Markov models of wind and PV from ERA5 at 29 points, sequential Monte Carlo LOLE/EENS on IEEE RTS-79 and real PSE demand, and an ELCC map of Poland: the method of the author's MSc thesis rebuilt on open data, extended with battery ELCC, multi-day lulls from a regime-switching weather model, and checks against operating data and failure logs of three open wind farms and a PV roof.",
-      "highlight": "Reproduces the IEEE RTS-79 reference LOLE exactly; wind ELCC about 26.5 % and PV about 10 %. On open farm data an uncalibrated ERA5 + catalogue-curve model misses ELCC by -1.4 to +5.3 points, while failures that cluster in strong wind change it by only 0.02 points.",
+      "highlight": "Reproduces the IEEE RTS-79 reference LOLE exactly; wind ELCC about 26.5 %, PV about 10 % and both together about 19 %. On open farm data an uncalibrated ERA5 + catalogue-curve model misses ELCC by -1.4 to +5.3 points, while failures that cluster in strong wind change it by only 0.02 points.",
       "image": "docs/img/transition_matrices.png",
       "demo": "https://kwwaleszczynski-del.github.io/pl-res-reliability-markov/",
       "tags": [
@@ -649,7 +649,7 @@
       "title": "How good is ERA5 in Poland?",
       "group": "system",
       "summary": "ERA5 and CERRA reanalyses checked against 19 IMGW-PIB synoptic stations and Kelmarsh hub-height wind: bias by season and hour, the error in energy, and long-term (MCP) correction.",
-      "highlight": "ERA5 overstates 10 m wind by 8 % (median), about 15 % in wind energy; the matrix MCP method cuts the energy error from 41 % to 5 %.",
+      "highlight": "At 16 IMGW stations ERA5 10 m wind is a median 8 % above the measurements (interval +2 to +31 %; the bias of one station moves by about 11 pp from year to year); any per-station calibration cuts the energy error from 41 % to about 7 %, and the matrix MCP method to 5.4 %.",
       "image": "docs/img/bias_map.png",
       "demo": "https://kwwaleszczynski-del.github.io/era5-check-pl/",
       "tags": [
@@ -663,7 +663,7 @@
       "title": "Grid connection studies and non-firm capacity on Polish MV/110 kV feeders",
       "group": "system",
       "summary": "Steady-state and N-1 study of a synthetic Polish 110/15 kV GPZ and four radial 15 kV feeders built from catalogue conductor data, solved with a polar Newton-Raphson Ybus power flow: hosting capacity under unity power factor, cos-phi(P) and Q(U), annual reactive energy, export caps with a battery, and cable pooling under N-1.",
-      "highlight": "On a 14.2 km overhead feeder cos-phi(P) and Q(U) lift hosting capacity from 2.30 MW to 3.21 and 3.11 MW, but cost capacity on a thermally limited cable feeder; on a PVGIS profile a 70 % export cap curtails 6.53 % of PV energy, and pooling wind behind the same 21.54 MW connection carries 1.99 times the energy of firm PV.",
+      "highlight": "On a 14.2 km overhead feeder cos-phi(P) and Q(U) lift hosting capacity from 2.30 MW to 3.21 and 3.11 MW (close because the Q(U) curve saturates at the 1.05 pu limit; a busbar at 1.02 pu gives 1.50 MW without control), but cost capacity on a thermally limited cable feeder; on a PVGIS profile a 70 % export cap curtails 6.53 % of PV energy, and pooling wind behind the same 21.54 MW connection carries 1.99 times the energy of firm PV.",
       "image": "docs/img/hosting_capacity.png",
       "demo": "https://kwwaleszczynski-del.github.io/pl-grid-connection-ncrfg/",
       "tags": [
