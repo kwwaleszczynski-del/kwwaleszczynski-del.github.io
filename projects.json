@@ -109,7 +109,7 @@
       "title": "Battery revenue stacking in Poland",
       "group": "storage",
       "summary": "Day-ahead arbitrage co-optimised with balancing capacity (FCR, aFRR, mFRR, RR) on PSE data since June 2024, a capacity market layer, and how much battery capacity the shallow reserve markets can absorb, from the published offer stacks.",
-      "highlight": "Over the last 12 months a 2-hour battery could stack about 3.3 m PLN/MW against 0.38 m from arbitrage alone, but a fleet of 1 GW cuts that by about 70 %.",
+      "highlight": "Over the last 12 months a 2-hour battery could stack about 3.3 m PLN/MW with perfect foresight (3.0 m when reserves are offered from the previous day's allocation) against 0.38 m from arbitrage alone; a fleet of 1 GW cuts that to about 0.9 m.",
       "image": "docs/img/revenue_stack.png",
       "demo": "https://kwwaleszczynski-del.github.io/pl-bess-revenue-stack/",
       "tags": [

@@ -3,6 +3,13 @@
   "entries": [
     {
       "date": "2026-12-03",
+      "repo": "pl-bess-revenue-stack",
+      "was": "A 2-hour battery could stack about 3.3 m PLN/MW over the last 12 months; a 1 GW fleet earns about 1.03 m per MW (2 GW 0.66 m).",
+      "now": "3.3 m is a perfect-foresight figure that also picks the best-paying reserve product every hour; offering the previous day's allocation gives 2.99 m (reserves alone 7-8 % less). With the fleet paid the prices its own offers set, 1 GW earns 0.91 m per MW and 2 GW 0.61 m; the activation variant is reported with winsorised prices and its monthly range.",
+      "why": "The fleet was paid at prices set by offers it did not make, and the choice of reserve product used capacity prices not known when offers are made."
+    },
+    {
+      "date": "2026-12-03",
       "repo": "pl-hems-mpc",
       "was": "The noisy-forecast MILP cut a house's annual cost by 12.2 % on G11, 35.5 % on G12w and 37.4 % on the dynamic tariff (820 / 1,973 / 2,378 PLN/yr against the uncontrolled house).",
       "now": "With the same EV information and the same heat physics for every strategy, the MILP saves 223 / 529 / 716 PLN/yr over the better fixed time-window rule (G11 / G12w / dynamic); against the uncontrolled house it saves 448 / 1,788 / 1,906 PLN/yr.",
