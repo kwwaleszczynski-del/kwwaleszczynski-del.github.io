@@ -2,6 +2,27 @@
   "intro": "Every project here is re-read from time to time by an independent reviewer who gets the code and the data, not the conclusions. When a headline number or a conclusion does not hold, it is corrected in the repository and listed below: what was claimed, what is claimed now and why. Results that only reproduced are not listed.",
   "entries": [
     {
+      "date": "2026-12-03",
+      "repo": "cable-pooling-sizer",
+      "was": "Best oversizing is 1.75-2.5x the connection without a battery and 2.25-3.25x with one; accepting 8-18 % curtailment is optimal.",
+      "now": "Across data scenarios (long-term yields, PV and wind +-5 %, wind -15 %, each price year on its own) the best designs install 1.25-2.5x without a battery and 2-3.5x with one, and designs within 10 m PLN of the best span 1.25-3x and 1.5-3.75x; the best designs curtail 8-19 % / 7-11 %. There is no PV-only conclusion for the south-east.",
+      "why": "The NPV surface is flat near its top, so a single optimum on one data set moved with small changes in yields and prices."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "pl-flexibility-ramps",
+      "was": "Demand from the legacy PSE export (to June 2024) and from the reports API was joined as one series; IRRE was a single 2-hour value.",
+      "now": "The legacy part is converted from gross to net of power plants' own needs (7 % of conventional generation, sensitivity 0-10 %); ramp trends come out steeper (P99 hourly rise +205 MW a year against 175 on the gross series). IRRE is a curve from 15 min to 8 h with its sensitivity to start-up times; the fall of LOLE between years depends on the load scaling, the rise of IRRE does not.",
+      "why": "The legacy export is gross and the API net, which put a step into demand at the seam; the single 2-hour IRRE sat on the start-up time of one unit type."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "bess-capacity-augmentation",
+      "was": "+20 % headroom lasts 7-10 years, full arbitrage leaves 62-68 % SoH after 17 years, and augmentation beats overbuild.",
+      "now": "With the ageing exponents fitted, varied and left one cell out, SoH after 17 years is 57-76 % (2 h) and 63-78 % (4 h). Overbuild loses only under a fixed product where energy above nominal earns nothing; with all energy dispatched it is 51 / 24 k PLN per MW ahead of optimised augmentation (2 h / 4 h) and the NPV-optimal battery is about 6.2 h.",
+      "why": "The ageing exponents were fixed without a sensitivity, and the comparison silently assumed headroom energy has no value."
+    },
+    {
       "date": "2026-12-02",
       "repo": "pl-biogas-flex",
       "was": "Twice the engine capacity and 12 h of gas storage add about 360 thousand PLN a year on a forecast alone, and the extra margins were said not to depend on costs.",

@@ -151,7 +151,7 @@
       "title": "Cable pooling: PV, wind and storage behind one connection",
       "group": "storage",
       "summary": "How much PV, wind and battery storage to build behind a shared grid connection in Poland: ERA5 profiles, RCE prices and an hourly LP dispatch for 856 size combinations per site, with NPV, LCOE and curtailment.",
-      "highlight": "Best oversizing is 1.75-2.5x the connection without a battery and 2.25-3.25x with one; accepting 8-18 % curtailment is optimal, and for PV-heavy plants most of it falls in negative-price hours.",
+      "highlight": "Oversizing pays at every site and in every data scenario: the best designs install 1.25-2.5x the connection without a battery and 2-3.5x with one (a range, not a single optimum); they curtail 8-19 % of their energy without a battery and 7-11 % with one, and for PV-heavy plants most of it falls in negative-price hours.",
       "image": "docs/img/frontier.png",
       "demo": "https://kwwaleszczynski-del.github.io/cable-pooling-sizer/",
       "tags": [
@@ -207,7 +207,7 @@
       "title": "Battery ageing vs capacity market obligation",
       "group": "storage",
       "summary": "LFP ageing under real RCE arbitrage and capped-cycling profiles against a 17-year Polish capacity market contract: when the battery falls short, and overbuild, augmentation or module replacement compared in NPV and risk.",
-      "highlight": "Under a strict reading of the four-hour rule a battery built to nominal energy is short in year one; +20 % headroom lasts 7-10 years, and full arbitrage leaves 62-68 % SoH after 17 years.",
+      "highlight": "Under a strict reading of the four-hour rule a battery built to nominal energy is short in year one; headroom buys a few years, and full arbitrage leaves 57-78 % SoH after 17 years depending on the ageing exponents; if all energy is dispatched, overbuild beats augmentation.",
       "image": "docs/img/strategy_energy.png",
       "demo": "https://kwwaleszczynski-del.github.io/bess-capacity-augmentation/",
       "tags": [
@@ -621,7 +621,7 @@
       "title": "Ramps and flexibility needs of the Polish grid",
       "group": "system",
       "summary": "Residual load from PSE data since 2020: ramp distributions, the evening ramp after sunset, midday minima, the IRRE flexibility metric and battery needs with +20 % and +50 % PV.",
-      "highlight": "The evening ramp grew from 1.5 to 4.3 GW between 2021 and 2025; the P99 hourly ramp is 3.2 GW, against 4.6 GW PSE expects for 2030.",
+      "highlight": "The evening ramp grew from 1.4 to 4.3 GW between 2021 and 2025 (legacy history converted to net demand); the P99 hourly ramp is 3.2 GW, against 4.6 GW PSE expects for 2030.",
       "image": "docs/img/duck_curve.png",
       "demo": "https://kwwaleszczynski-del.github.io/pl-flexibility-ramps/",
       "tags": [
