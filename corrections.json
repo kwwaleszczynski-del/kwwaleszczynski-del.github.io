@@ -3,6 +3,41 @@
   "entries": [
     {
       "date": "2026-12-03",
+      "repo": "pl-hems-mpc",
+      "was": "The noisy-forecast MILP cut a house's annual cost by 12.2 % on G11, 35.5 % on G12w and 37.4 % on the dynamic tariff (820 / 1,973 / 2,378 PLN/yr against the uncontrolled house).",
+      "now": "With the same EV information and the same heat physics for every strategy, the MILP saves 223 / 529 / 716 PLN/yr over the better fixed time-window rule (G11 / G12w / dynamic); against the uncontrolled house it saves 448 / 1,788 / 1,906 PLN/yr.",
+      "why": "Weekend trip energy appeared to the rules only at 17:30 while the MILP saw it at midnight and charged the car from midday PV, the MILP could leave the house below its heat need at no cost, and the uncontrolled baseline charged the car in the G12w peak."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "nem-battery-behaviour",
+      "was": "The six largest batteries earn 11-51 % of their perfect-foresight optimum on the capacity they offered (fleet median 45 %).",
+      "now": "Fleet median 43 % (IQR 31-49 %); the Victorian Big Battery 29 % (was 48 %), Hornsdale 28 % (was 42 %), Waratah 6 % (was 11 %). 338 of 14,600 battery-days still beat the benchmark and are counted.",
+      "why": "The offered availability caps discharging only, but the benchmark scaled charging power and storage down with it, so on 122 days the Victorian Big Battery earned more than its 'optimum'."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "bess-soc-soh-degradation",
+      "was": "A strategy that prices deep cycles more (beta = 1.5) earns 3-7 % more revenue for 5-11 % less capacity loss.",
+      "now": "Judged by the same ageing model as the other strategies it cycles more and loses more capacity (+17-27 % with beta = 1, +3-7 % with beta = 1.5); at equal loss it earns 1.9-4.4 % more if beta = 1.5 holds and 0.8-2.0 % less if beta = 1 does. SoC drift comes from idle import in the AEMO meter data; first-year loss and years to 80 % SoH now carry parameter ranges.",
+      "why": "The beta = 1.5 strategy was scored with the beta = 1.5 model and the others with beta = 1, so a change of yardstick looked like a better strategy."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "bess-thermal-aux-load",
+      "was": "Net RTE at the PCC is 89.8 % at 0.35 cycles/day (reserve duty), 92.4 % at 1 cycle/day and 88.2 % at 0.5 C.",
+      "now": "With the PCS online around the clock for reserve duty 86.2 %; arbitrage duties with a PCS standby draw 92.2 % and 87.9 %. The chiller COP cap and the base auxiliary load are now in the sensitivity table.",
+      "why": "The PCS drew nothing when idle, which a reserve service does not allow, and the COP cap hid the chiller sensitivity."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "pl-res-forecast-climate",
+      "was": "The published 80 % range of the probabilistic forecast is calibrated and the scores are conservative.",
+      "now": "The scores are a hindcast of a three-model ensemble of deterministic runs, not of the published 122-member ensemble; the first 36 days of live forecasts are scored next to it, PSE's day-ahead plan is a reference and MAE is also given relative to capacity. Headline nMAE (11.3 % solar, 19.8 % wind) is unchanged.",
+      "why": "The README described a different product from the one it scored and had no PSE benchmark."
+    },
+    {
+      "date": "2026-12-03",
       "repo": "cable-pooling-sizer",
       "was": "Best oversizing is 1.75-2.5x the connection without a battery and 2.25-3.25x with one; accepting 8-18 % curtailment is optimal.",
       "now": "Across data scenarios (long-term yields, PV and wind +-5 %, wind -15 %, each price year on its own) the best designs install 1.25-2.5x without a battery and 2-3.5x with one, and designs within 10 m PLN of the best span 1.25-3x and 1.5-3.75x; the best designs curtail 8-19 % / 7-11 %. There is no PV-only conclusion for the south-east.",
