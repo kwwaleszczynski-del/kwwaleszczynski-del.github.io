@@ -279,7 +279,7 @@
       "group": "pv",
       "method": true,
       "summary": "Sun-path residual fingerprinting finds, draws and costs obstructions from 15-minute AC power, without an irradiance sensor, a site visit or a drone.",
-      "highlight": "A building's silhouette recovered with mask IoU 0.93 and 0.8 deg RMSE on simulated systems, then run on two years of a real PVDAQ roof.",
+      "highlight": "A building's silhouette recovered with mask IoU 0.93 and 0.8 deg RMSE on simulated systems (a plain residual threshold reaches 0.89), then run on two years of a real PVDAQ roof, where the pyranometer supports the afternoon patch only.",
       "image": "docs/img/sunpath_synthetic.png",
       "tags": [
         "pvlib",
@@ -292,7 +292,7 @@
       "title": "Single-axis trackers in 3D",
       "group": "pv",
       "summary": "Row-to-row shading projected onto module cells with a bypass-diode string model: true tracking vs backtracking vs slope-aware backtracking near Poznań.",
-      "highlight": "Backtracking gives +4.3 % DC yield over true tracking on flat ground (1255 vs 1204 kWh/kWp).",
+      "highlight": "Backtracking gives +4.8 % simplified DC yield over true tracking on flat ground (1226 vs 1170 kWh/kWp), with diffuse shading from the rows included and the string model checked against full IV curves.",
       "image": "docs/img/tracker_day.gif",
       "frame": 0.12,
       "demo": "https://kwwaleszczynski-del.github.io/pv-tracker-shading-3d/",
@@ -336,7 +336,7 @@
       "group": "pv",
       "method": true,
       "summary": "Separating shorted bypass diodes, PID, extra series resistance, obstacle shading and soiling from 15-minute inverter MPPT voltage and current alone. A sub-string one-diode model generates synthetic telemetry with faults of known size; a separate estimator is tuned on one set of inverters and scored on another.",
-      "highlight": "Held-out macro-F1 is 0.694 with 7 % false alarms on healthy windows: shorted diodes are counted exactly in 97.9 % of detected cases and series resistance is estimated within about 10 %, but 1 % soiling stays hidden in string-to-string mismatch (F1 0.25).",
+      "highlight": "Held-out macro-F1 is 0.694 (95 % interval 0.61-0.77) with 7 % false alarms on clean synthetic healthy windows, rising to 43-75 % with realistic string spread; shorted diodes are counted exactly in 67 % of all diode windows and series resistance is estimated within about 10 %, but 1 % soiling stays hidden in string-to-string mismatch (F1 0.25).",
       "image": "docs/img/dv_vs_current_signature.png",
       "demo": "https://kwwaleszczynski-del.github.io/pv-string-iv-faults/",
       "tags": [
@@ -351,7 +351,7 @@
       "group": "pv",
       "method": true,
       "summary": "A hypothetical 10 MWp single-axis tracker plant next to a real forest edge in central Poland: a 1 m Meta/WRI canopy height window read with HTTP range requests, ERA5 weather for a September 2025 PAC campaign, and synthetic SCADA from a separate plant simulator that reuses the analysis's shading geometry.",
-      "highlight": "Row-to-row shading under flat-terrain backtracking, not the forest, drives the shortfall (2.05 pp vs 0.18 pp; estimated 1.78 and 0.22). Excluding canopy-shaded intervals turns a failed PAC into a pass, and the raycaster matches SCADA dropouts at interval F1 0.82 but only R² 0.12.",
+      "highlight": "Row-to-row shading under flat-terrain backtracking, not the forest, drives the shortfall (2.05 pp vs 0.18 pp in this synthetic plant). Corrected for the canopy alone the plant still fails its PAC; excluding canopy-shaded intervals passes it mainly by dropping row-shaded mornings, and the raycaster matches SCADA dropouts at interval F1 0.82 but only R² 0.12.",
       "image": "docs/img/pac_pr_reconciliation.png",
       "demo": "https://kwwaleszczynski-del.github.io/pv-canopy-pac-verification/",
       "tags": [
@@ -452,7 +452,7 @@
       "title": "Wind power curves (IEC 61400-12-1)",
       "group": "wind",
       "summary": "Six years of open Kelmarsh SCADA: cleaning with event logs, power curves with IEC 61400-12-1 binning on nacelle anemometry, underperformance tracking, static yaw misalignment and lost energy.",
-      "highlight": "Caught a silent change of the SCADA wind speed definition that made the turbines look up to 14 % better than they were.",
+      "highlight": "Caught a silent change of the SCADA wind speed definition that made the turbines look 3-11 % better than they were.",
       "image": "docs/img/power_curves.png",
       "tags": [
         "IEC 61400-12-1 binning",
@@ -465,7 +465,7 @@
       "title": "Wakes and shadow flicker",
       "group": "wind",
       "summary": "Shadow flicker maps for the six-turbine Kelmarsh farm, as an astronomical worst case and as an expected case from sunshine, rotor operation and orientation, plus PyWake wake flow maps and annual wake losses.",
-      "highlight": "The worst case exceeds 30 h/year on 2.4 km² up to 860 m from the nearest turbine; sunshine, operation and rotor orientation bring the expected hours to 20 % of that.",
+      "highlight": "The worst case exceeds 30 h/year on 2.9 km² up to 1.0 km from the nearest turbine (LAI 20 % reach); sunshine, operation and rotor orientation bring the expected hours to 20 % of that.",
       "image": "docs/img/flow_animation.gif",
       "demo": "https://kwwaleszczynski-del.github.io/wind-wake-shadow/",
       "tags": [

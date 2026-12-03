@@ -3,6 +3,48 @@
   "entries": [
     {
       "date": "2026-12-03",
+      "repo": "pv-canopy-pac-verification",
+      "was": "Excluding canopy-shaded intervals turns a failed PAC into a pass.",
+      "now": "Corrected for the canopy loss alone (0.18 pp) the plant still fails (90.94 % vs 91.13 %); of the 0.83 pp the exclusion closes, 0.66 pp is row-shading loss in the same morning intervals. The loss split is a model prediction, and the verdicts assume an unbiased POA sensor and an exact expected-PR model.",
+      "why": "Terrain rising to the east puts row shading in the mornings, the same intervals the canopy rule removes, so the pass came from the exclusion rule, not from the forest."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "wind-wake-shadow",
+      "was": "The worst case exceeds 30 h/year on 2.4 km² up to 860 m; in row T3-T5-T6 the second waked turbine produces more because of the turbulence of the first wake.",
+      "now": "With the LAI 20 % reach (1,499 m) instead of a 10-rotor-diameter cut-off: 2.9 km² up to 1.0 km. The turbulence explanation is dropped: from the opposite direction the second waked turbine is deeper, and hub altitudes differ by up to 18 m.",
+      "why": "The area was set by a cut-off the LAI rule does not use, and the explanation was contradicted by the repository's own results for the reverse direction."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "pv-shade-fingerprint",
+      "was": "The plant's own pyranometer confirms that the array is shaded and the sensor is not.",
+      "now": "With the sensor's 10-minute clock offset aligned and mornings and afternoons apart, the pyranometer supports the afternoon patch only; in the morning patch it drops with the array. Mask IoU is reported next to a plain residual threshold (0.89 against 0.93 for the building).",
+      "why": "The check averaged mornings and afternoons and did not align the sensor clock."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "pv-tracker-shading-3d",
+      "was": "Backtracking gives +4.3 % DC yield over true tracking (1255 vs 1204 kWh/kWp); in light alone it is almost a draw.",
+      "now": "With diffuse shading by the rows included: +4.8 % (1226 vs 1170 kWh/kWp), and backtracking also wins on light alone; the string model is checked against full IV curves.",
+      "why": "Sky and ground irradiance were not shaded by neighbouring rows, which made light alone look like a draw and absolute yields about 2.5 % too high."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "pv-string-iv-faults",
+      "was": "7 % false alarms on healthy windows (about 19 a year in operation); shorted diodes are counted exactly in 97.9 % of cases.",
+      "now": "7 % holds for clean synthetic strings; with realistic string spread the same frozen thresholds give 43-75 %. Over all diode windows the count is exact in 67 % (97.9 % of correctly classified ones); macro-F1 0.694 has a 95 % interval of 0.61-0.77 over inverters.",
+      "why": "The healthy strings had almost no spread, and the diode figure was conditioned on detection."
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "wind-power-curve-kelmarsh",
+      "was": "The wind-speed definition change made turbines look up to 14 % better; the farm dropped 1-2 % after 2017.",
+      "now": "The change itself is worth 2.9-10.8 % (2017 to 2019); 14 % included a later sensor drift on one turbine. The post-2017 drop was the 2017 baseline being high in 9 of 12 months, and the baseline is now 2019; the episodes flagged match what noise alone produces (7 found, 6.8 expected).",
+      "why": "The headline mixed in a sensor fault, the baseline year was not tested, and the episode threshold had no noise level."
+    },
+    {
+      "date": "2026-12-03",
       "repo": "pl-bess-revenue-stack",
       "was": "A 2-hour battery could stack about 3.3 m PLN/MW over the last 12 months; a 1 GW fleet earns about 1.03 m per MW (2 GW 0.66 m).",
       "now": "3.3 m is a perfect-foresight figure that also picks the best-paying reserve product every hour; offering the previous day's allocation gives 2.99 m (reserves alone 7-8 % less). With the fleet paid the prices its own offers set, 1 GW earns 0.91 m per MW and 2 GW 0.61 m; the activation variant is reported with winsorised prices and its monthly range.",

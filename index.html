@@ -408,7 +408,7 @@ td + td { white-space: nowrap; }
         <div class="meta"><span class="group g-pv">Solar PV</span><span class="badge">Own method</span></div>
         <h3><a href="https://github.com/kwwaleszczynski-del/pv-shade-fingerprint">PV shading from AC power alone</a></h3>
         <p class="summary">Sun-path residual fingerprinting finds, draws and costs obstructions from 15-minute AC power, without an irradiance sensor, a site visit or a drone.</p>
-        <p class="highlight">A building&#x27;s silhouette recovered with mask IoU 0.93 and 0.8 deg RMSE on simulated systems, then run on two years of a real PVDAQ roof.</p>
+        <p class="highlight">A building&#x27;s silhouette recovered with mask IoU 0.93 and 0.8 deg RMSE on simulated systems (a plain residual threshold reaches 0.89), then run on two years of a real PVDAQ roof, where the pyranometer supports the afternoon patch only.</p>
         <ul class="tags"><li>pvlib</li><li>explainable</li><li>NREL PVDAQ</li></ul>
         <div class="links"><a class="btn" href="https://github.com/kwwaleszczynski-del/pv-shade-fingerprint">Code</a></div>
       </div>
@@ -421,7 +421,7 @@ td + td { white-space: nowrap; }
         <div class="meta"><span class="group g-pv">Solar PV</span></div>
         <h3><a href="https://github.com/kwwaleszczynski-del/pv-tracker-shading-3d">Single-axis trackers in 3D</a></h3>
         <p class="summary">Row-to-row shading projected onto module cells with a bypass-diode string model: true tracking vs backtracking vs slope-aware backtracking near Poznań.</p>
-        <p class="highlight">Backtracking gives +4.3 % DC yield over true tracking on flat ground (1255 vs 1204 kWh/kWp).</p>
+        <p class="highlight">Backtracking gives +4.8 % simplified DC yield over true tracking on flat ground (1226 vs 1170 kWh/kWp), with diffuse shading from the rows included and the string model checked against full IV curves.</p>
         <ul class="tags"><li>3D geometry</li><li>pvlib</li><li>PVGIS</li></ul>
         <div class="links"><a class="btn" href="https://github.com/kwwaleszczynski-del/pv-tracker-shading-3d">Code</a><a class="btn primary" href="https://kwwaleszczynski-del.github.io/pv-tracker-shading-3d/">Live page &#8599;</a></div>
       </div>
@@ -460,7 +460,7 @@ td + td { white-space: nowrap; }
         <div class="meta"><span class="group g-pv">Solar PV</span><span class="badge">Own method</span></div>
         <h3><a href="https://github.com/kwwaleszczynski-del/pv-string-iv-faults">PV string fault diagnosis from inverter MPPT voltage and current</a></h3>
         <p class="summary">Separating shorted bypass diodes, PID, extra series resistance, obstacle shading and soiling from 15-minute inverter MPPT voltage and current alone. A sub-string one-diode model generates synthetic telemetry with faults of known size; a separate estimator is tuned on one set of inverters and scored on another.</p>
-        <p class="highlight">Held-out macro-F1 is 0.694 with 7 % false alarms on healthy windows: shorted diodes are counted exactly in 97.9 % of detected cases and series resistance is estimated within about 10 %, but 1 % soiling stays hidden in string-to-string mismatch (F1 0.25).</p>
+        <p class="highlight">Held-out macro-F1 is 0.694 (95 % interval 0.61-0.77) with 7 % false alarms on clean synthetic healthy windows, rising to 43-75 % with realistic string spread; shorted diodes are counted exactly in 67 % of all diode windows and series resistance is estimated within about 10 %, but 1 % soiling stays hidden in string-to-string mismatch (F1 0.25).</p>
         <ul class="tags"><li>Bishop I-V model</li><li>MPPT diagnostics</li><li>held-out scoring</li></ul>
         <div class="links"><a class="btn" href="https://github.com/kwwaleszczynski-del/pv-string-iv-faults">Code</a><a class="btn primary" href="https://kwwaleszczynski-del.github.io/pv-string-iv-faults/">Live page &#8599;</a></div>
       </div>
@@ -473,7 +473,7 @@ td + td { white-space: nowrap; }
         <div class="meta"><span class="group g-pv">Solar PV</span><span class="badge">Own method</span></div>
         <h3><a href="https://github.com/kwwaleszczynski-del/pv-canopy-pac-verification">Off-site canopy vs row-to-row shading in an autumn IEC 61724-1 PV acceptance test</a></h3>
         <p class="summary">A hypothetical 10 MWp single-axis tracker plant next to a real forest edge in central Poland: a 1 m Meta/WRI canopy height window read with HTTP range requests, ERA5 weather for a September 2025 PAC campaign, and synthetic SCADA from a separate plant simulator that reuses the analysis&#x27;s shading geometry.</p>
-        <p class="highlight">Row-to-row shading under flat-terrain backtracking, not the forest, drives the shortfall (2.05 pp vs 0.18 pp; estimated 1.78 and 0.22). Excluding canopy-shaded intervals turns a failed PAC into a pass, and the raycaster matches SCADA dropouts at interval F1 0.82 but only R² 0.12.</p>
+        <p class="highlight">Row-to-row shading under flat-terrain backtracking, not the forest, drives the shortfall (2.05 pp vs 0.18 pp in this synthetic plant). Corrected for the canopy alone the plant still fails its PAC; excluding canopy-shaded intervals passes it mainly by dropping row-shaded mornings, and the raycaster matches SCADA dropouts at interval F1 0.82 but only R² 0.12.</p>
         <ul class="tags"><li>Meta/WRI canopy height</li><li>IEC 61724-1 PAC</li><li>tracker backtracking</li></ul>
         <div class="links"><a class="btn" href="https://github.com/kwwaleszczynski-del/pv-canopy-pac-verification">Code</a><a class="btn primary" href="https://kwwaleszczynski-del.github.io/pv-canopy-pac-verification/">Live page &#8599;</a></div>
       </div>
@@ -564,7 +564,7 @@ td + td { white-space: nowrap; }
         <div class="meta"><span class="group g-wind">Wind</span></div>
         <h3><a href="https://github.com/kwwaleszczynski-del/wind-power-curve-kelmarsh">Wind power curves (IEC 61400-12-1)</a></h3>
         <p class="summary">Six years of open Kelmarsh SCADA: cleaning with event logs, power curves with IEC 61400-12-1 binning on nacelle anemometry, underperformance tracking, static yaw misalignment and lost energy.</p>
-        <p class="highlight">Caught a silent change of the SCADA wind speed definition that made the turbines look up to 14 % better than they were.</p>
+        <p class="highlight">Caught a silent change of the SCADA wind speed definition that made the turbines look 3-11 % better than they were.</p>
         <ul class="tags"><li>IEC 61400-12-1 binning</li><li>SCADA</li><li>AEP</li></ul>
         <div class="links"><a class="btn" href="https://github.com/kwwaleszczynski-del/wind-power-curve-kelmarsh">Code</a></div>
       </div>
@@ -577,7 +577,7 @@ td + td { white-space: nowrap; }
         <div class="meta"><span class="group g-wind">Wind</span></div>
         <h3><a href="https://github.com/kwwaleszczynski-del/wind-wake-shadow">Wakes and shadow flicker</a></h3>
         <p class="summary">Shadow flicker maps for the six-turbine Kelmarsh farm, as an astronomical worst case and as an expected case from sunshine, rotor operation and orientation, plus PyWake wake flow maps and annual wake losses.</p>
-        <p class="highlight">The worst case exceeds 30 h/year on 2.4 km² up to 860 m from the nearest turbine; sunshine, operation and rotor orientation bring the expected hours to 20 % of that.</p>
+        <p class="highlight">The worst case exceeds 30 h/year on 2.9 km² up to 1.0 km from the nearest turbine (LAI 20 % reach); sunshine, operation and rotor orientation bring the expected hours to 20 % of that.</p>
         <ul class="tags"><li>PyWake</li><li>shadow flicker</li><li>Plotly</li></ul>
         <div class="links"><a class="btn" href="https://github.com/kwwaleszczynski-del/wind-wake-shadow">Code</a><a class="btn primary" href="https://kwwaleszczynski-del.github.io/wind-wake-shadow/">Live page &#8599;</a></div>
       </div>
